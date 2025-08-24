@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fuel Your Passion — Automotive Enthusiasts</title>
+
+  <!-- Tailwind Play CDN for rapid styling (production: build Tailwind CSS for smaller bundle) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- GSAP core + plugins (ScrollTrigger + ScrollTo). ScrollTo is required for smooth GSAP-based scrolling. -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+
+  <!-- Optional: Swiper for carousel (kept minimal) -->
+  <link rel="stylesheet" href="https://unpkg.com/swiper@9/swiper-bundle.min.css" />
+  <script src="https://unpkg.com/swiper@9/swiper-bundle.min.js"></script>
+
+  <style>
+    /* --- Custom styles for neon accents and hero background --- */
+    :root{
+      --bg:#0b0b0f; /* deep dark */
+      --panel: #0f1115;
+      --accent: #00b3ff; /* electric blue (change to #ff3b3b or orange if desired) */
+      --accent-2: #ff5a00;
+      --muted: #9aa3b2;
+    }
+
+    html,body{background:var(--bg);color:#e6eef6;font-family:Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial}
+
+    /* motorsport style headline */
+    .motortype{font-family: 'Anton', Impact, sans-serif; letter-spacing:0.02em}
+
+    /* hero background image/video cover */
+    .hero-bg{ background-size:cover; background-position:center; transform-origin:center; will-change:transform; }
+
+    /* subtle glass panels */
+    .glass {
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      border: 1px solid rgba(255,255,255,0.04);
+      backdrop-filter: blur(6px);
+    }
+
+    /* image card hover tilt (fallback) */
+    .tilt-card{ transform-style:preserve-3d; perspective:1000px }
+
+    /* neon glow for accents */
+    .neon {
+      text-shadow: 0 0 10px rgba(0,179,255,0.25), 0 0 30px rgba(0,179,255,0.12);
+    }
+
+    /* small utility for counters */
+    .counter { font-weight:700; font-size:1.6rem }
+
+    /* responsive adjustments */
+    @media (min-width:1024px){
+      .hero-headline{font-size:clamp(2.25rem, 5vw, 4rem)}
+    }
+
+    /* Reduced motion fallback: disable heavy motion
+       Users who prefer reduced motion will see simpler animations. */
+    @media (prefers-reduced-motion: reduce){
+      * { scroll-behavior: auto !important; }
+      .tilt-card img { transition: none !important; }
+    }
+
+  </style>
+
+  <!-- Google font for bold display (motorsport feel) -->
+  <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+</head>
+<body class="antialiased">
+
+  <!-- Navigation -->
+  <header class="fixed top-0 left-0 right-0 z-50">
+    <nav class="container mx-auto px-4 py-4 flex items-center justify-between text-sm glass">
+      <div class="flex items-center gap-4">
+        <div id="logo" class="text-2xl motortype neon">RPM<span class="text-xs ml-1 font-sans" style="opacity:.7">CREW</span></div>
+        <ul id="navlinks" class="hidden md:flex gap-6 items-center text-sm text-gray-300">
+          <li><a href="#showcase" class="hover:text-white">Showcase</a></li>
+          <li><a href="#specs" class="hover:text-white">Specs</a></li>
+          <li><a href="#community" class="hover:text-white">Community</a></li>
+          <li><a href="#join" class="hover:text-white neon">Join</a></li>
+        </ul>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button class="hidden md:inline-block px-4 py-2 rounded-full border border-transparent neon glass">Sign in</button>
+        <button id="ctaJoin" class="px-4 py-2 rounded-full bg-gradient-to-r from-[color:var(--accent)] to-[color:var(--accent-2)] text-black font-semibold">Join the Crew</button>
+        <button id="hamburger" class="md:hidden text-gray-300">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <main class="pt-20">
+    <section id="hero" class="relative min-h-[70vh] lg:min-h-[85vh] overflow-hidden">
+      <!-- full-width background (image or video). Replace url(...) with your own assets. -->
+      <div id="hero-bg" class="absolute inset-0 hero-bg" style="background-image: url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=2400&auto=format&fit=crop');">
+        <!-- dark gradient overlay -->
+        <div class="absolute inset-0 bg-gradient-to-b from-black/40 to-black/65"></div>
+      </div>
+
+      <div class="relative container mx-auto px-4 h-full flex flex-col justify-center">
+        <div class="max-w-4xl">
+          <h1 id="heroTitle" class="hero-headline motortype text-4xl lg:text-6xl leading-tight mb-6 neon">Fuel Your Passion for Cars</h1>
+          <p id="heroSub" class="text-gray-300 mb-8">A community for speed, design, and engineering — curated for enthusiasts who live and breathe the throttle.</p>
+
+          <div class="flex items-center gap-4">
+            <a href="#showcase" class="inline-block px-6 py-3 rounded-full bg-gradient-to-r from-[color:var(--accent)] to-[color:var(--accent-2)] text-black font-semibold shadow-lg">Explore the Showcase</a>
+            <a href="#join" class="inline-block px-6 py-3 rounded-full border border-gray-700 text-gray-300 glass">Learn More</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- subtle foreground shapes -->
+      <div class="absolute right-6 bottom-4 opacity-20 text-xs italic text-gray-400">© RPMCREW</div>
+    </section>
+
+    <!-- SHOWCASE -->
+    <section id="showcase" class="container mx-auto px-4 py-16">
+      <h2 class="text-2xl motortype mb-6 neon">Showcase</h2>
+      <p class="text-sm text-gray-400 mb-8 max-w-2xl">High-resolution curated cars. Hover for tilt and dynamic zoom. On desktop the grid animates with a stagger.</p>
+
+      <!-- Grid for images (responsive). Each card uses .tilt-card and will be animated by GSAP + mouse tilt handler. -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- example card 1 -->
+        <div class="tilt-card rounded-xl overflow-hidden relative group shadow-lg glass" data-tilt>
+          <img class="w-full h-64 object-cover transform transition-transform duration-500 group-hover:scale-105" src="https://images.unsplash.com/photo-1542362567-b07e54358753?q=80&w=1600&auto=format&fit=crop" alt="car-1">
+          <div class="absolute left-4 bottom-4 text-white">
+            <div class="text-sm font-semibold">Nimble GT</div>
+            <div class="text-xs text-gray-300">2024 • RWD • Track-tuned</div>
+          </div>
+        </div>
+
+        <!-- card 2 -->
+        <div class="tilt-card rounded-xl overflow-hidden relative group shadow-lg glass" data-tilt>
+          <img class="w-full h-64 object-cover transform transition-transform duration-500 group-hover:scale-105" src="https://images.unsplash.com/photo-1523986371872-9d3ba2e2f642?q=80&w=1600&auto=format&fit=crop" alt="car-2">
+          <div class="absolute left-4 bottom-4 text-white">
+            <div class="text-sm font-semibold">Street Racer</div>
+            <div class="text-xs text-gray-300">Custom • Turbo • 520HP</div>
+          </div>
+        </div>
+
+        <!-- card 3 -->
+        <div class="tilt-card rounded-xl overflow-hidden relative group shadow-lg glass" data-tilt>
+          <img class="w-full h-64 object-cover transform transition-transform duration-500 group-hover:scale-105" src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?q=80&w=1600&auto=format&fit=crop" alt="car-3">
+          <div class="absolute left-4 bottom-4 text-white">
+            <div class="text-sm font-semibold">Vintage Muscle</div>
+            <div class="text-xs text-gray-300">Classic • V8 • Restored</div>
+          </div>
+        </div>
+
+        <!-- card 4 -->
+        <div class="tilt-card rounded-xl overflow-hidden relative group shadow-lg glass" data-tilt>
+          <img class="w-full h-64 object-cover transform transition-transform duration-500 group-hover:scale-105" src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=1600&auto=format&fit=crop" alt="car-4">
+          <div class="absolute left-4 bottom-4 text-white">
+            <div class="text-sm font-semibold">Prototype EV</div>
+            <div class="text-xs text-gray-300">Silenced • Instant Torque</div>
+          </div>
+        </div>
+
+        <!-- card 5 -->
+        <div class="tilt-card rounded-xl overflow-hidden relative group shadow-lg glass" data-tilt>
+          <img class="w-full h-64 object-cover transform transition-transform duration-500 group-hover:scale-105" src="https://images.unsplash.com/photo-1511398591969-1f8b3a7b2e6d?q=80&w=1600&auto=format&fit=crop" alt="car-5">
+          <div class="absolute left-4 bottom-4 text-white">
+            <div class="text-sm font-semibold">Lap King</div>
+            <div class="text-xs text-gray-300">Downforce • Slicks</div>
+          </div>
+        </div>
+
+        <!-- card 6 -->
+        <div class="tilt-card rounded-xl overflow-hidden relative group shadow-lg glass" data-tilt>
+          <img class="w-full h-64 object-cover transform transition-transform duration-500 group-hover:scale-105" src="https://images.unsplash.com/photo-1502877338535-766e1452684a?q=80&w=1600&auto=format&fit=crop" alt="car-6">
+          <div class="absolute left-4 bottom-4 text-white">
+            <div class="text-sm font-semibold">Concept Racer</div>
+            <div class="text-xs text-gray-300">Concept • Wind Tunnel</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SPECIFICATIONS / Counters -->
+    <section id="specs" class="container mx-auto px-4 py-16">
+      <h2 class="text-2xl motortype mb-6 neon">Specifications</h2>
+      <p class="text-sm text-gray-400 mb-8 max-w-2xl">Real data, animated — a quick glance at performance figures.</p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-8">
+        <div class="panel glass p-6 rounded-xl text-center">
+          <div class="text-sm text-gray-400 mb-2">0–100 km/h</div>
+          <div class="counter text-4xl font-bold text-white" data-target="3.2">0.0</div>
+          <div class="text-xs text-gray-400 mt-2">seconds</div>
+        </div>
+
+        <div class="panel glass p-6 rounded-xl text-center">
+          <div class="text-sm text-gray-400 mb-2">Top Speed</div>
+          <div class="counter text-4xl font-bold text-white" data-target="350">0</div>
+          <div class="text-xs text-gray-400 mt-2">km/h</div>
+        </div>
+
+        <div class="panel glass p-6 rounded-xl text-center">
+          <div class="text-sm text-gray-400 mb-2">Horsepower</div>
+          <div class="counter text-4xl font-bold text-white" data-target="680">0</div>
+          <div class="text-xs text-gray-400 mt-2">hp</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMMUNITY -->
+    <section id="community" class="container mx-auto px-4 py-16">
+      <h2 class="text-2xl motortype mb-6 neon">Community</h2>
+      <p class="text-sm text-gray-400 mb-8 max-w-2xl">Stories, meetups, and projects — revealed with a smooth scroll animation.</p>
+
+      <div class="space-y-8">
+        <article class="glass rounded-xl p-6 transform -translate-x-8 opacity-0" data-animate="from-left">
+          <h3 class="text-lg font-semibold">Weekend Track Day — June</h3>
+          <p class="text-sm text-gray-300 mt-2">We hosted a track day with setup tips and cornering clinics. Members shared telemetry and setup sheets.</p>
+        </article>
+
+        <article class="glass rounded-xl p-6 transform translate-x-8 opacity-0" data-animate="from-right">
+          <h3 class="text-lg font-semibold">Build Spotlight</h3>
+          <p class="text-sm text-gray-300 mt-2">A deep dive into a member's custom V8 build — fabrication, tuning, and dyno results.</p>
+        </article>
+
+        <article class="glass rounded-xl p-6 transform -translate-x-8 opacity-0" data-animate="from-left">
+          <h3 class="text-lg font-semibold">Local Meetups</h3>
+          <p class="text-sm text-gray-300 mt-2">Monthly meets across regions — drive routes, pitstops, and safety briefings included.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- JOIN CTA / FOOTER -->
+    <section id="join" class="container mx-auto px-4 py-16">
+      <div class="glass p-8 rounded-xl flex flex-col lg:flex-row items-center gap-6 justify-between">
+        <div>
+          <h3 class="text-2xl motortype neon">Join the Crew</h3>
+          <p class="text-gray-300 mt-2 max-w-xl">Sign up for early access to events, builds, and community tutorials. No spam, just high-octane content.</p>
+        </div>
+        <div class="flex gap-4">
+          <input aria-label="email" type="email" placeholder="name@domain.com" class="px-4 py-3 rounded-xl bg-transparent border border-gray-700 outline-none" />
+          <button class="px-6 py-3 rounded-xl bg-gradient-to-r from-[color:var(--accent)] to-[color:var(--accent-2)] text-black font-semibold">Get Access</button>
+        </div>
+      </div>
+
+      <footer class="mt-8 text-gray-400 text-sm">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+          <div>© <span id="year"></span> RPMCREW • Built with passion</div>
+          <div class="flex gap-4 items-center">
+            <a href="#" class="hover:text-white">Instagram</a>
+            <a href="#" class="hover:text-white">YouTube</a>
+            <a href="#" class="hover:text-white">Discord</a>
+          </div>
+        </div>
+      </footer>
+    </section>
+
+  </main>
+
+  <!-- JS: GSAP animations, counters, tilt handler, ScrollTrigger setup -->
+  <script>
+    (function(){
+      // Defensive guard: run inside try/catch to prevent uncaught "Script error" from breaking page
+      try{
+        // Register plugins (ScrollTrigger + ScrollTo). If ScrollToPlugin isn't available, registration will still work if loaded.
+        if (typeof gsap === 'undefined') {
+          console.error('GSAP not loaded — animations disabled.');
+          return;
+        }
+
+        // Register whatever plugins are available
+        var pluginsToRegister = [];
+        if (typeof ScrollTrigger !== 'undefined') pluginsToRegister.push(ScrollTrigger);
+        if (typeof ScrollToPlugin !== 'undefined') pluginsToRegister.push(ScrollToPlugin);
+        if (pluginsToRegister.length) gsap.registerPlugin.apply(gsap, pluginsToRegister);
+
+        // Respect user preference for reduced motion
+        var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // Page load timeline
+        var pageLoad = gsap.timeline({defaults:{ease: 'power3.out'}});
+
+        // Only animate navlinks if they exist; GSAP tolerates empty selections but be explicit here
+        pageLoad
+          .from('#logo', {y:-10, opacity:0, duration:0.45})
+          .from('#navlinks li', {y:-6, opacity:0, stagger:0.06, duration:0.35}, '-=0.25')
+          .from('#ctaJoin', {scale:0.96, opacity:0, duration:0.38}, '-=0.4')
+          .from('#heroTitle', {y:30, opacity:0, duration:0.7}, '-=0.3')
+          .from('#heroSub', {y:20, opacity:0, duration:0.55}, '-=0.55');
+
+        // Subtle background slow zoom (only when motion is allowed)
+        if (!prefersReduced) {
+          pageLoad.to('#hero-bg', {scale:1.05, duration:12, ease:'power1.out'}, '-=1.2');
+
+          // Hero parallax: as user scrolls, background slightly moves and scales for depth
+          if (typeof ScrollTrigger !== 'undefined') {
+            ScrollTrigger.create({
+              trigger: '#hero', start: 'top top', end: 'bottom top', scrub: 0.6,
+              onUpdate: function(self) {
+                var p = self.progress;
+                gsap.to('#hero-bg', {scale: 1.03 + p*0.02, y: -30 * p, duration:0.6, ease:'none'});
+              }
+            });
+          }
+        }
+
+        // SHOWCASE: stagger entrance for cards
+        if (!prefersReduced) {
+          gsap.from('.tilt-card', {
+            scrollTrigger: { trigger: '#showcase', start: 'top 80%', toggleActions: 'play none none none' },
+            y: 30, opacity:0, stagger: 0.12, duration: 0.7, ease: 'power3.out'
+          });
+        } else {
+          // Reduced motion fallback: simple reveal
+          gsap.from('.tilt-card', {opacity:0, duration:0.3, stagger:0.05});
+        }
+
+        // COMMUNITY: animate each article from left or right using data-animate attr
+        document.querySelectorAll('[data-animate]').forEach(function(el){
+          var dir = el.getAttribute('data-animate') === 'from-right' ? 100 : -100;
+          if (!prefersReduced && typeof ScrollTrigger !== 'undefined') {
+            gsap.fromTo(el, {x: dir, opacity:0}, {
+              x:0, opacity:1, duration:0.8, ease:'power3.out',
+              scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none reverse' }
+            });
+          } else {
+            gsap.fromTo(el, {opacity:0}, {opacity:1, duration:0.4});
+          }
+        });
+
+        // COUNTERS: animate when visible using ScrollTrigger
+        // Use a numeric object and update DOM onUpdate to avoid tweening DOM innerHTML directly (more robust)
+        document.querySelectorAll('.counter').forEach(function(el){
+          var target = parseFloat(el.getAttribute('data-target')) || 0;
+
+          var animateCounter = function(){
+            var obj = {val: 0};
+            gsap.to(obj, {
+              val: target,
+              duration: 1.6,
+              ease: 'power1.out',
+              onUpdate: function(){
+                if (target % 1 !== 0) {
+                  el.innerText = obj.val.toFixed(1);
+                } else {
+                  el.innerText = Math.round(obj.val);
+                }
+              }
+            });
+          };
+
+          if (typeof ScrollTrigger !== 'undefined' && !prefersReduced) {
+            ScrollTrigger.create({
+              trigger: el, start: 'top 90%', onEnter: animateCounter, once: true
+            });
+          } else {
+            // If no ScrollTrigger or reduced motion, animate immediately without scroll trigger
+            animateCounter();
+          }
+        });
+
+        // Hover tilt / parallax effect for image cards
+        // lightweight approach: listen to mousemove and compute rotation
+        var tiltCards = document.querySelectorAll('[data-tilt]');
+        tiltCards.forEach(function(card){
+          var img = card.querySelector('img');
+          if (!img) return;
+
+          var handleMove = function(e){
+            var rect = card.getBoundingClientRect();
+            var px = (e.clientX - rect.left) / rect.width; // 0..1
+            var py = (e.clientY - rect.top) / rect.height;
+            var rotateY = (px - 0.5) * 12; // degrees
+            var rotateX = (0.5 - py) * 8;
+            gsap.to(img, {rotationY: rotateY, rotationX: rotateX, scale:1.06, duration:0.45, transformPerspective:1000, transformOrigin: 'center'});
+          };
+
+          var reset = function(){ gsap.to(img, {rotationY:0, rotationX:0, scale:1, duration:0.6}); };
+
+          if (!prefersReduced) {
+            card.addEventListener('mousemove', handleMove);
+            card.addEventListener('mouseleave', reset);
+          } else {
+            // Keep hover zoom only (no tilt) for reduced-motion
+            card.addEventListener('mouseenter', function(){ gsap.to(img, {scale:1.04, duration:0.25}); });
+            card.addEventListener('mouseleave', function(){ gsap.to(img, {scale:1, duration:0.25}); });
+          }
+        });
+
+        // Smooth scroll to anchors with small offset to account for fixed header
+        // Uses GSAP ScrollToPlugin if available; otherwise falls back to native smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(function(a){
+          a.addEventListener('click', function(e){
+            var href = a.getAttribute('href');
+            if (href && href.length > 1) {
+              var target = document.querySelector(href);
+              if (target) {
+                e.preventDefault();
+                var y = target.getBoundingClientRect().top + window.scrollY - 72; // header offset
+
+                // If GSAP ScrollToPlugin is available, use it for a nicer animation. Otherwise fallback.
+                try{
+                  if (typeof ScrollToPlugin !== 'undefined') {
+                    gsap.to(window, {duration: 0.8, ease: 'power3.out', scrollTo: {y: y}});
+                  } else if ('scrollBehavior' in document.documentElement.style) {
+                    window.scrollTo({ top: y, behavior: 'smooth' });
+                  } else {
+                    // last-resort immediate jump
+                    window.scrollTo(0, y);
+                  }
+                }catch(err){
+                  // if something fails, fallback to native smooth scroll
+                  try{ window.scrollTo({ top: y, behavior: 'smooth' }); } catch(e){ window.scrollTo(0,y); }
+                  console.warn('Smooth scroll fallback used.', err);
+                }
+              }
+            }
+          });
+        });
+
+        // small UX: fill year in footer (guarded)
+        var yearEl = document.getElementById('year');
+        if (yearEl) yearEl.innerText = new Date().getFullYear();
+
+        // Notes for production
+        // - Replace large Unsplash images with optimized responsive srcset images or WebP
+        // - Inline-critical CSS, preconnect to fonts, and prefetch hero media for faster LCP
+        // - Test on low-end devices and consider disabling parallax/tilt there
+
+      }catch(err){
+        // Catch any unexpected runtime errors and log them. This prevents a silent "Script error" in some cross-origin contexts.
+        console.error('Animation init failed:', err);
+      }
+    })();
+  </script>
+
+  <!-- NOTE: Replace image URLs with your high-resolution assets. For production build: compile Tailwind, bundle JS, and host assets on CDN. -->
+</body>
+</html>
